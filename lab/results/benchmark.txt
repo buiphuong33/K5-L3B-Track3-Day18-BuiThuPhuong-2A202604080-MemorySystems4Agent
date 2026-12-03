@@ -1,0 +1,17 @@
+Offline mode · compact_threshold_tokens=600 · compact_keep_messages=4
+
+## Standard benchmark (10 conversations, 101 turns, 14 recall questions)
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2199 | 10044 | 0.00 | 1.00 | 0 | 0 |
+| Advanced | 2354 | 19206 | 1.00 | 5.00 | 426 | 0 |
+
+## Long-Context Stress benchmark (1 conversations, 16 turns, 3 recall questions)
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2538 | 20996 | 0.00 | 1.00 | 0 | 0 |
+| Advanced | 2629 | 9382 | 1.00 | 5.00 | 416 | 13 |
+
+Response quality = 3*recall + 1 (có trả lời) + 1 (<= 80 token); heuristic offline, không phải đánh giá ngữ nghĩa.
